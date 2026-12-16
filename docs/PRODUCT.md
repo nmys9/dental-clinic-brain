@@ -1,44 +1,53 @@
 # Product — Dental Clinic Management System
 
 ## Why it exists (the problem)
-Small dental clinics face difficulties managing their daily work, especially when managing patient appointments and coordinating between doctors. They may experience appointment conflicts when more than one patient is booked at the same time. They may also find it difficult to coordinate work between doctors and keep track of which doctor is responsible for each patient. In addition, managing appointments and patient information manually takes time and makes daily organization more difficult. These challenges make it harder to manage the clinic efficiently. Therefore, small dental clinics need a system that helps them manage their entire clinic operations in one place.
 
-## Users
+Small and medium-sized dental clinics often rely on paper notebooks and manual processes to manage patient records, treatment plans, appointments, treatment visits, and payments.
 
-| Who | What they need  |
-|-----|-----------------|
-| Clinic Owner (Doctor) | Manage the entire clinic, organize appointments, and keep track of doctors and patient information. |
-| Doctors (3)           | View their appointments and patient information, know which patients are assigned to them, and record when a patient visits and receives treatment. |
+This makes it difficult to keep patient records organized, follow treatment progress across multiple visits, track completed treatments, monitor payments, and calculate remaining balances.
 
+Managing this information manually also makes it harder to keep clinic information organized and accessible in one place.
 
-## People (use these exact names)
-| Name | Role |
-|------|------|
-| Adam Saleh | Clinic Owner (Doctor) |
-| Sara Khalil | Doctor |
-| Lina Ahmad | Doctor |
-| Omar Nasser | Doctor |
+The Dental Clinic Management System aims to help clinics organize these daily operations through one system.
 
 ## North Star
 
-To help small dental clinics manage their entire clinic through one system, including appointments, patient information, doctor assignments, and daily clinic activities.
+Help small and medium-sized dental clinics manage patient records, treatment plans, appointments, visits, and payments in one place, while keeping treatment progress and outstanding balances easy to track.
 
-## Glossary
+## Target Customers
+
+Small and medium-sized dental clinics with one to four doctors.
+
+## Users
+
+| Who | What they need |
+|-----|-----|
+| Clinic Owner / Account Holder | Manage the clinic's information, doctors, patients, appointments, and treatment plans through the shared clinic account. |
+| Doctors (1–4) | Access patient records, create treatment plans, record completed treatments and notes during visits, and track treatment progress. |
+
+Account Model:Each clinic has one shared account. The clinic owner and doctors use this account. Doctors are managed as records within the clinic and do not have separate login accounts in the current version.
+
+## Glossary (use these words consistently)
 
 | Word | Meaning |
 |------|------|
-| Clinic | The dental clinic where doctors work and patients receive treatment. |
-| Clinic Owner | The doctor who owns and manages the clinic. |
-| Doctor | A medical professional who works at the clinic and treats patients. |
-| Patient | A person who visits the clinic to receive dental treatment. |
-| Appointment | A scheduled visit for a patient to see a doctor. |
+| Clinic | A dental clinic registered on the system with its own independent data. |
+| Clinic Account | The shared account used by the clinic to access and manage its information. |
+| Doctor | A doctor whose record is managed within the clinic. Doctors do not have separate accounts in the current version. |
+| Patient | A person whose medical and treatment records are managed by the clinic. |
+| Treatment Plan | A plan created by a doctor that defines the planned treatment, its costs, any discount, and its sessions. |
+| Treatment Session | One visit within a treatment plan, where the completed treatment, notes, and amount paid are recorded. |
+| Appointment | A scheduled visit for a patient at the clinic. |
+| Payment | An amount paid by a patient and recorded as part of a treatment session. |
+| Remaining Balance | The amount still owed by the patient for a treatment plan after subtracting recorded payments from its final cost after discounts. |
 
-## What Is NOT Our Goal
+## Not our goals
 
-- Managing clinics that do not specialize in dental care.
-- Managing multiple branches of the clinic in different locations.
-- Providing direct chat between patients and doctors.
+The following features are outside the scope of the current version and may be considered for future development:
 
-## Tone for Staff Messages
+-WhatsApp Reminders:Sending appointment reminders through WhatsApp.
+-Patient Attachments:Uploading and storing X-rays and other medical files.
+-Dental Chart (Odontogram):Providing a visual chart to document the condition of each tooth.
+-Individual Doctor Accounts:Providing separate login accounts for doctors. All doctors use the clinic's shared account in the current version.
 
-Messages between doctors should be friendly, short, polite, and respectful, especially when discussing and agreeing on working hours.
+The system is currently focused on small and medium-sized dental clinics with one to four doctors.
