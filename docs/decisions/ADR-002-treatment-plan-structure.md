@@ -21,7 +21,6 @@ The system needs to organize related treatment sessions, costs, and payments und
 - Each treatment plan has a total cost.
 - A discount may be applied to the total plan cost.
 - The system calculates the final cost after applying the discount.
-- A treatment plan must contain at least one session.
 
 ### Treatment Sessions
 - Each session belongs to exactly one treatment plan.
