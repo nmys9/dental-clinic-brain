@@ -123,9 +123,9 @@ Each treatment plan contains:
 | Created At | The date and time when the plan was created. |
 | Treatment | One treatment selected from the clinic's predefined treatment list. |
 | Description | Additional details about the treatment plan. |
-| Full Cost | The fixed price of the selected treatment when the plan is created. |
-| Discount | A fixed monetary discount. |
-| Final Cost | The cost after applying the discount. |
+| Full Cost | The read-only fixed price (in USD, 2 decimal places) of the selected treatment when the plan is created. Cannot be manually overridden. |
+| Discount | An optional whole-number percentage discount (0% to 50%; defaults to 0%). Decimal and negative values are not allowed. |
+| Final Cost | The cost after applying the discount, calculated as `Full Cost - (Full Cost × Discount Percentage / 100)`, in USD (2 decimal places, standard round-half-up). |
 | Status | Active, Completed, or Cancelled. |
 
 ### 4.4 Treatment and Session Structure
@@ -156,9 +156,11 @@ For example, a Root Canal Treatment plan may contain:
 
 ### 4.5 Cost and Payment Rules
 
-- Each treatment plan has a Full Cost based on the selected treatment's price.
-- A fixed monetary discount may be applied to the Full Cost.
-- Final Cost = Full Cost - Discount.
+- All monetary amounts are in USD and use 2 decimal places. When a calculation produces more than 2 decimal places, use standard round-half-up rounding to 2 decimal places.
+- Each treatment plan has a read-only Full Cost determined by the selected treatment's predefined price. Users cannot manually override Full Cost; it changes only when a different treatment is selected, subject to the treatment plan editing rules.
+- An optional percentage-based discount may be applied to the Full Cost. The default discount is 0%.
+- Only whole-number discount percentages are allowed (no decimal percentages), within the range 0% to 50%. A negative discount or a discount greater than 50% must be rejected.
+- Final Cost = Full Cost - (Full Cost × Discount Percentage / 100).
 - The system initially divides the Final Cost equally among all sessions.
 - Each session has an allocated amount, but this amount is not a mandatory payment amount.
 - The patient may pay less than or more than the initially allocated amount.
@@ -184,8 +186,8 @@ The new price applies to newly created treatment plans.
 
 The following update rules are proposed for the current version:
 
-- Before recording any payment, the doctor can update the selected treatment, cost, and discount.
-- After a payment has been recorded, the treatment, cost, and discount cannot be changed.
+- Before recording any payment, the doctor can update the selected treatment and discount. Full Cost is read-only and updates automatically only when the selected treatment changes.
+- After a payment has been recorded, the treatment, Full Cost, and discount cannot be changed.
 - The plan description can be updated.
 - Session visit dates can be updated.
 - New sessions can be added.
