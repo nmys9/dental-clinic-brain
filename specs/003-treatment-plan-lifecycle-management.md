@@ -1,6 +1,6 @@
 # Feature Specification 003: Treatment Plan Lifecycle Management
 
-**Decisions:** `ADR-001`, `ADR-002`
+**Status**: approved · **Owner**: Noor · **Decisions:** `ADR-001`, `ADR-002`
 
 **Dependencies:** Operates on treatment plans managed under [002-treatment-plan-management.md](file:///C:/dental-clinic-brain/specs/002-treatment-plan-management.md).
 
