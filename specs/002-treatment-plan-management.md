@@ -1,6 +1,6 @@
 # Feature Specification 002: Treatment Plan Management
 
-**Decisions:** `ADR-001`, `ADR-002`
+**Status**: approved · **Owner**: Noor · **Decisions:** `ADR-001`, `ADR-002`
 
 ## 1. North Star / Goal
 
