@@ -152,24 +152,24 @@ R15 – Interface Language and Theme
 
 The following are proposed messages for the first specification draft. Their wording should be reviewed by the project owner.
 
-| Situation | English | Arabic |
+| ID | Trigger / Context | Exact Message |
 |---|---|---|
-| Patient created successfully | Patient created successfully. | تمت إضافة المريض بنجاح. |
-| Duplicate patient | Patient already exists. | المريض موجود مسبقاً. |
-| Required name missing | Full Name is required. | الاسم الكامل مطلوب. |
-| Invalid name | Please enter a valid name. | يرجى إدخال اسم صحيح. |
-| Required phone missing | Phone Number is required. | رقم الهاتف مطلوب. |
-| Invalid phone | Please enter a valid phone number. | يرجى إدخال رقم هاتف صحيح. |
-| Required DOB missing | Date of Birth is required. | تاريخ الميلاد مطلوب. |
-| Future DOB | Date of Birth cannot be in the future. | لا يمكن أن يكون تاريخ الميلاد في المستقبل. |
-| Required gender missing | Gender is required. | الجنس مطلوب. |
-| Unauthorized update | You do not have permission to update this patient. | ليس لديك صلاحية لتعديل بيانات هذا المريض. |
-| Unauthorized deletion | You do not have permission to delete this patient. | ليس لديك صلاحية لحذف هذا المريض. |
-| Patient updated successfully | Patient information updated successfully. | تم تحديث بيانات المريض بنجاح. |
-| Patient deleted successfully | Patient record deleted successfully. | تم حذف سجل المريض بنجاح. |
-| Patient file closed successfully | Patient file closed successfully. | تم إغلاق ملف المريض بنجاح. |
-| Incomplete treatment sessions | All treatment sessions must be completed before closing the patient file. | يجب إكمال جميع جلسات العلاج قبل إغلاق ملف المريض. |
-| Outstanding balance | All outstanding payments must be settled before closing the patient file. | يجب تسديد جميع المبالغ المستحقة قبل إغلاق ملف المريض. |
+| **M1** | Patient created successfully | `Patient created successfully.` |
+| **M2** | Duplicate patient | `Patient already exists.` |
+| **M3** | Required name missing | `Full Name is required.` |
+| **M4** | Invalid name | `Please enter a valid name.` |
+| **M5** | Required phone missing | `Phone Number is required.` |
+| **M6** | Invalid phone | `Please enter a valid phone number.` |
+| **M7** | Required DOB missing | `Date of Birth is required.` |
+| **M8** | Future DOB | `Date of Birth cannot be in the future.` |
+| **M9** | Required gender missing | `Gender is required.` |
+| **M10** | Unauthorized update | `You do not have permission to update this patient.` |
+| **M11** | Unauthorized deletion | `You do not have permission to delete this patient.` |
+| **M12** | Patient updated successfully | `Patient information updated successfully.` |
+| **M13** | Patient deleted successfully | `Patient record deleted successfully.` |
+| **M14** | Patient file closed successfully | `Patient file closed successfully.` |
+| **M15** | Incomplete treatment sessions | `All treatment sessions must be completed before closing the patient file.` |
+| **M16** | Outstanding balance | `All outstanding payments must be settled before closing the patient file.` |
 
 ## Acceptance Criteria
 
