@@ -60,6 +60,8 @@ According to the approved technical architecture:
 
 ```text
 dental-clinic-brain/
+├── backend/
+├── frontend/
 ├── .claude/
 │   └── skills/
 ├── docs/
@@ -72,7 +74,8 @@ dental-clinic-brain/
 │   ├── 002-treatment-plan-management.md
 │   ├── 003-treatment-plan-lifecycle-management.md
 │   ├── 004-doctor-management.md
-│   └── 005-predefined-treatment-management.md
+│   ├── 005-predefined-treatment-management.md
+│   └── 006-session-payment-and-file-closure.md (draft)
 ├── tests/
 │   ├── tests-001.md
 │   ├── tests-002.md
@@ -112,12 +115,37 @@ The project follows a specification-driven development workflow:
 7. Run automated tests and verify acceptance criteria.
 8. Update project status and supporting evidence.
 
+## Run the App Locally
+
+Requirements: Node.js 22.22.3 or later in version 22, or 24.15 or later in version 24, and PostgreSQL.
+
+1. Create two empty databases: `dental_clinic` and `dental_clinic_test`.
+2. In `backend/`, copy `.env.example` to `.env` and set your PostgreSQL user and password.
+3. Start the backend:
+
+   ```bash
+   cd backend
+   npm install
+   npm run db:generate
+   npm run db:deploy
+   npm run db:seed
+   npm run start:dev
+   ```
+
+4. In a second terminal, start the frontend, then open http://localhost:4200:
+
+   ```bash
+   cd frontend
+   npm install
+   npm start
+   ```
+
+Run the tests with `npm test` in each folder. The backend tests erase the `dental_clinic_test` database.
+
+There is no login yet. In development the app opens as "Clinic A". To open it as "Clinic B", set `devClinicId` to `2` in `frontend/src/environments/environment.development.ts`.
+
 ## Current Project Status
 
-The project is currently in the implementation-readiness preparation stage.
-
-Product discovery, architecture documentation, architecture decisions, feature specifications, and test documentation have been prepared.
-
-Implementation has not yet started.
+Patient Management (Spec 001) is implemented except for closing patient files. The other features have not been implemented yet.
 
 For the latest progress, see [STATUS.md](STATUS.md).

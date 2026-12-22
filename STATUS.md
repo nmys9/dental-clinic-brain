@@ -10,20 +10,28 @@
 - Created and agreed on the technical architecture (ARCHITECTURE.md).
 - Updated the feature implementation skill with explicit approval and verification rules.
 - Updated the project README.
+- Implemented Spec 001 (Patient Management), except closing patient files: `backend/` and `frontend/`.
+  - Backend: 47 Vitest tests passed on PostgreSQL. They cover AC1-AC15, AC19, and AC20 (T01-T15, T19, T20).
+  - Frontend: 6 Vitest tests passed.
+  - `prisma migrate` has not been run yet. The tests applied the migration SQL directly.
 
 ## In Progress
+- Reviewing the Spec 001 code before the first commit.
+- Reviewing the draft of Spec 006 (Sessions, Payments, and Patient File Closure).
 - Reviewing project documentation for implementation readiness.
 - Checking consistency between specifications, test cases, architecture, and project instructions.
 
 ## Next
-1. Complete the review of all feature specifications and corresponding test cases.
-2. Identify and resolve documentation conflicts or missing decisions.
-3. Finalize implementation readiness.
-4. Prepare the implementation plan for the first feature.
-5. Start development only after reviewing and approving the implementation plan.
+1. Review and approve the Spec 001 code.
+2. Answer decisions D1-D9 in Spec 006, then approve it and write its test cases.
+3. Implement Doctor Management (Spec 004).
+4. Implement Predefined Treatment Management (Spec 005).
+5. Implement Treatment Plans (Specs 002 and 003), then sessions, payments, and file closure (Spec 006).
 
 ## Blocked / Waiting
-- No confirmed blockers at the moment.
+- Closing patient files (Spec 001 R12, AC16-AC18) waits for the approval of Spec 006.
 
 ## Open Questions
-- Are there any unresolved requirements or architecture decisions that must be clarified before implementation?
+- Spec 006: decisions D1-D9.
+- Spec 001 has no message for: a patient that does not exist, deleting without confirming the mistake, and deleting a patient with treatment plans. The proposed texts are in `backend/src/patients/patient.messages.ts`.
+- Spec 001 does not say whether `Sara Ali` and `sara ali` are the same name. The code treats them as different.
