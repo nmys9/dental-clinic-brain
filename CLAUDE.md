@@ -10,6 +10,18 @@ A SaaS platform helping small and medium-sized dental clinics manage patients, d
 4. Follow existing Specifications and Acceptance Criteria.
 5. Do not invent requirements or make unapproved decisions.
 6. Keep documentation consistent and update STATUS.md when project progress changes.
+7. Do not start implementation until the relevant specifications,
+   tests, architecture, and dependencies have been reviewed.
+8. Before writing code, provide an implementation plan and wait
+   for explicit approval.
+9. If documentation contains conflicts, missing decisions, or
+   ambiguities, stop and ask for clarification instead of guessing.
+10. Distinguish between confirmed decisions and proposed or unresolved
+    requirements. Do not treat proposed rules as approved decisions.
+
+11. Verify the actual repository state before reporting implementation
+    progress. Planned architecture and documented specifications do not
+    mean that features have been implemented.
 
 ## Where to Find Things
 
