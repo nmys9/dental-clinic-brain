@@ -1,3 +1,8 @@
+---
+name: feature-implementation
+description: Implement new features and modify existing features according to approved requirements, project architecture, and documented tests. Use when implementing a new feature or modifying an existing one.
+---
+
 # Feature Implementation Skill
 
 ## Purpose
@@ -7,21 +12,21 @@ Ensure that project features are implemented according to the approved requireme
 Use this skill when:
 - Implementing a new project feature.
 - Modifying an existing feature.
-- Reviewing or verifying a feature implementation.
 
 ## Brain Files to Read
+Always read `CLAUDE.md` first and follow its project navigation instructions.
+
 Before starting, read:
 
-1. `CLAUDE.md`
-2. `docs/PRODUCT.md`
-3. `docs/FEATURES.md`
-4. `docs/ARCHITECTURE.md`
-5. Relevant decisions in `docs/decisions/`.
-6. The relevant feature specification in `specs/`.
-7. The corresponding test documentation in `tests/`.
-8. `STATUS.md`, if available.
+1. The relevant feature specification in `specs/`.
+2. The corresponding test documentation in `tests/`.
+3. Relevant decisions in `docs/decisions/` and architecture rules in `docs/ARCHITECTURE.md`.
+4. `docs/PRODUCT.md` and `docs/FEATURES.md`, when relevant to the task.
+5. `STATUS.md`, when relevant to the task.
 
 Read the relevant files and inspect existing code before making implementation decisions.
+
+Avoid reading unrelated files unnecessarily.
 
 ## Execution Steps
 
@@ -44,6 +49,8 @@ Read the relevant files and inspect existing code before making implementation d
    - Identify the required backend and frontend changes.
    - Follow the approved folder structure and module responsibilities.
    - Present the plan before implementing.
+   - Wait for explicit user approval before modifying any application code.
+   - Do not start implementation immediately after presenting the plan.
 
 5. **Implement the Feature**
    - Follow the approved implementation plan.
@@ -64,7 +71,9 @@ Read the relevant files and inspect existing code before making implementation d
    - Summarize the implemented changes.
    - Report actual test results.
    - Identify failures, blockers, or incomplete work.
-   - Update `STATUS.md` and `EVIDENCE.md` when required.
+   - Update `STATUS.md` and `EVIDENCE.md` only when required by the task.
+   - Follow their existing documented structures and formats.
+   - Do not invent new sections, formats, or project status information.
 
 ## Important Rules
 
