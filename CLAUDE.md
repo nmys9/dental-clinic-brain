@@ -1,4 +1,5 @@
-﻿# Dental Clinic Management System
+# Dental Clinic Management System
+=======
 
 A SaaS platform helping small and medium-sized dental clinics manage patients, doctors, treatment plans, visits, appointments, and payments.
 
