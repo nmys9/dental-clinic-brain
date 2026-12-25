@@ -14,6 +14,12 @@ enum Gender {
   Female
 }
 
+enum TreatmentPlanStatus {
+  Active
+  Completed
+  Cancelled
+}
+
 model Clinic {
   id                   Int                   @id @default(autoincrement())
   name                 String
@@ -58,7 +64,8 @@ model Doctor {
   /// E.164 format, e.g. "+962791234567".
   phoneNumber    String   @map("phone_number")
   specialty      String
-  createdAt      DateTime @default(now()) @map("created_at")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  treatmentPlans TreatmentPlan[]
 
   @@unique([clinicId, normalizedName])
   @@map("doctors")
@@ -73,22 +80,34 @@ model PredefinedTreatment {
   description    String
   price          Decimal  @db.Decimal
   createdAt      DateTime @default(now()) @map("created_at")
-  updatedAt      DateTime @updatedAt @map("updated_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+  treatmentPlans TreatmentPlan[]
 
   @@unique([clinicId, normalizedName])
   @@index([clinicId, normalizedName])
   @@map("predefined_treatments")
 }
 
-/// Only the links needed by the patient deletion rule (Spec 001 R11).
-/// The remaining fields are added when Spec 002 is implemented.
 model TreatmentPlan {
-  id        Int     @id @default(autoincrement())
-  clinicId  Int     @map("clinic_id")
-  clinic    Clinic  @relation(fields: [clinicId], references: [id])
-  patientId Int     @map("patient_id")
-  patient   Patient @relation(fields: [patientId], references: [id])
+  id              Int                 @id @default(autoincrement())
+  clinicId        Int                 @map("clinic_id")
+  clinic          Clinic              @relation(fields: [clinicId], references: [id])
+  patientId       Int                 @map("patient_id")
+  patient         Patient             @relation(fields: [patientId], references: [id])
+  doctorId        Int                 @map("doctor_id")
+  doctor          Doctor              @relation(fields: [doctorId], references: [id])
+  treatmentId     Int                 @map("treatment_id")
+  treatment       PredefinedTreatment @relation(fields: [treatmentId], references: [id])
+  description     String?
+  fullCost        Decimal             @map("full_cost") @db.Decimal
+  discountPercent Int                 @default(0) @map("discount_percent")
+  finalCost       Decimal             @map("final_cost") @db.Decimal
+  status          TreatmentPlanStatus @default(Active)
+  createdAt       DateTime            @default(now()) @map("created_at")
 
+  @@index([clinicId, createdAt])
   @@index([patientId])
+  @@index([doctorId])
+  @@index([treatmentId])
   @@map("treatment_plans")
 }
