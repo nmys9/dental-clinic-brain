@@ -12,6 +12,7 @@ import { ThemeService } from './core/theme.service';
         <a class="brand" routerLink="/patients">Dental Clinic</a>
         <nav aria-label="Main">
           <a routerLink="/patients" routerLinkActive="active" ariaCurrentWhenActive="page">Patients</a>
+          <a routerLink="/doctors" routerLinkActive="active" ariaCurrentWhenActive="page">Doctors</a>
         </nav>
         <button type="button" class="button quiet" (click)="theme.toggle()">
           {{ theme.theme() === 'dark' ? 'Light mode' : 'Dark mode' }}
@@ -35,7 +36,7 @@ import { ThemeService } from './core/theme.service';
       display: flex; align-items: center; gap: 1.5rem;
     }
     .brand { font-weight: 700; font-size: 1.0625rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
-    nav { flex: 1; }
+    nav { flex: 1; display: flex; gap: 1.25rem; }
     nav a { color: var(--muted); text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; }
     nav a.active { color: var(--ink); border-color: var(--accent); }
     main { max-width: 64rem; margin: auto; padding: 2rem 1.25rem 6rem; }
