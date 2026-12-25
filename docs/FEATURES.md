@@ -41,20 +41,20 @@ Patient records will be used when creating treatment plans and recording patient
 - View patient information.
 - Update patient information.
 - Search for patients by name or phone number.
-- Delete a patient record when no treatment plans or previous payments are associated with it.
+- Delete a patient record when no treatment plans or previous payments are associated with it and when it was created by mistake.
 - Prevent duplicate patient records based on the patient's name and phone number.
 
 ### 3.3 Patient Information
 
-| Field | Required | Description |
-|---|---|---|
-| Full Name | Yes | Patient's full name. |
-| Phone Number | Yes | Patient's contact number. |
-| Date of Birth | Yes | Patient's date of birth. |
-| Gender | Yes | Male or Female. |
-| Address | No | Patient's address. |
-| Medical Notes | No | Additional medical information or notes. |
-| Created At | Yes | Date and time when the patient record was created. |
+| Field         | Required | Description                                        |
+| ------------- | -------- | -------------------------------------------------- |
+| Full Name     | Yes      | Patient's full name.                               |
+| Phone Number  | Yes      | Patient's contact number.                          |
+| Date of Birth | Yes      | Patient's date of birth.                           |
+| Gender        | Yes      | Male or Female.                                    |
+| Address       | No       | Patient's address.                                 |
+| Medical Notes | No       | Additional medical information or notes.           |
+| Created At    | Yes      | Date and time when the patient record was created. |
 
 ### 3.4 Business Rules
 
@@ -64,7 +64,7 @@ Patient records will be used when creating treatment plans and recording patient
 - Address and Medical Notes are optional.
 - Duplicate detection uses the patient's name and phone number together.
 - Patient information can be updated.
-- A patient can only be deleted if no treatment plans or previous payments are associated with the record.
+- A patient can only be deleted if no treatment plans or previous payments are associated with the record and when patient records created by mistake.
 - The system must reject deletion when treatment plans or previous payments exist.
 - Patients can be searched by name, phone number, or both.
 
@@ -116,17 +116,17 @@ Allow the Clinic Owner and doctors to create and manage treatment plans for pati
 
 Each treatment plan contains:
 
-| Field | Description |
-|---|---|
-| Patient | The patient receiving the treatment. |
-| Responsible Doctor | The doctor responsible for the treatment plan. |
-| Created At | The date and time when the plan was created. |
-| Treatment | One treatment selected from the clinic's predefined treatment list. |
-| Description | Additional details about the treatment plan. |
-| Full Cost | The read-only fixed price (in USD, 2 decimal places) of the selected treatment when the plan is created. Cannot be manually overridden. |
-| Discount | An optional whole-number percentage discount (0% to 50%; defaults to 0%). Decimal and negative values are not allowed. |
-| Final Cost | The cost after applying the discount, calculated as `Full Cost - (Full Cost × Discount Percentage / 100)`, in USD (2 decimal places, standard round-half-up). |
-| Status | Active, Completed, or Cancelled. |
+| Field              | Description                                                                                                                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Patient            | The patient receiving the treatment.                                                                                                                          |
+| Responsible Doctor | The doctor responsible for the treatment plan.                                                                                                                |
+| Created At         | The date and time when the plan was created.                                                                                                                  |
+| Treatment          | One treatment selected from the clinic's predefined treatment list.                                                                                           |
+| Description        | Additional details about the treatment plan.                                                                                                                  |
+| Full Cost          | The read-only fixed price (in USD, 2 decimal places) of the selected treatment when the plan is created. Cannot be manually overridden.                       |
+| Discount           | An optional whole-number percentage discount (0% to 50%; defaults to 0%). Decimal and negative values are not allowed.                                        |
+| Final Cost         | The cost after applying the discount, calculated as `Full Cost - (Full Cost × Discount Percentage / 100)`, in USD (2 decimal places, standard round-half-up). |
+| Status             | Active, Completed, or Cancelled.                                                                                                                              |
 
 ### 4.4 Treatment and Session Structure
 

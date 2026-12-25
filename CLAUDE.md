@@ -1,5 +1,4 @@
-# Dental Clinic Management System
-=======
+﻿# Dental Clinic Management System
 
 A SaaS platform helping small and medium-sized dental clinics manage patients, doctors, treatment plans, visits, appointments, and payments.
 
@@ -16,18 +15,18 @@ A SaaS platform helping small and medium-sized dental clinics manage patients, d
 
 ## Where to Find Things
 
-| File | Description |
-|---|---|
-| Product vision, goals, and users | `docs/PRODUCT.md` |
-| Product features overview | `docs/FEATURES.md` |
-| Technical architecture and code organization | `docs/ARCHITECTURE.md` |
-| Architecture decisions and their reasons | `docs/decisions/` |
-| Feature requirements and acceptance criteria | Relevant files in `specs/` |
-| Feature test cases | Relevant files in `tests/` |
-| Reusable task workflows | Relevant Skills in `.claude/skills/` |
-| Current project progress | `STATUS.md` |
-| Supporting project evidence | `EVIDENCE.md` |
-| General project overview | `README.md` |
+| File                                         | Description                          |
+| -------------------------------------------- | ------------------------------------ |
+| Product vision, goals, and users             | `docs/PRODUCT.md`                    |
+| Product features overview                    | `docs/FEATURES.md`                   |
+| Technical architecture and code organization | `docs/ARCHITECTURE.md`               |
+| Architecture decisions and their reasons     | `docs/decisions/`                    |
+| Feature requirements and acceptance criteria | Relevant files in `specs/`           |
+| Feature test cases                           | Relevant files in `tests/`           |
+| Reusable task workflows                      | Relevant Skills in `.claude/skills/` |
+| Current project progress                     | `STATUS.md`                          |
+| Supporting project evidence                  | `EVIDENCE.md`                        |
+| General project overview                     | `README.md`                          |
 
 ## Current Status
 

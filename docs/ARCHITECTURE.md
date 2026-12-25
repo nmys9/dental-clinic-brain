@@ -2,24 +2,26 @@
 
 ## 1. Purpose and Implementation Status
 
-This document defines the planned technical architecture for the **Dental Clinic Management System**, a multi-tenant SaaS platform for small and medium-sized dental clinics (1–4 doctors).
+This document defines the technical architecture of the **Dental Clinic Management System**, a multi-tenant SaaS platform for small and medium-sized dental clinics (1–4 doctors).
 
-> **Implementation Status (**Confirmed**):** No application code, backend/frontend directories, Prisma schema, or automated test suites have been implemented yet. Every code-level module, service, component, and folder described below is **Planned** unless explicitly marked **Confirmed**, **Undecided**, or **Future Scope**.
+> **Implementation Status:** Application development has started. Patient Management (Spec 001) has been implemented, with 47 backend and 6 frontend Vitest tests reported as passing in the project status. Other modules and components remain planned or in progress unless explicitly marked **Confirmed**, **Implemented**, **Undecided**, or **Future Scope**.
+
+The architecture described below documents the current technical structure and the planned design for upcoming implementation.
 
 ---
 
 ## 2. Technology Stack (**Confirmed**)
 
-| Layer | Technology | Status |
-|---|---|---|
-| **Repository** | Monorepo (Backend and Frontend in separate directories inside one Git repository) | **Confirmed** |
-| **Backend Framework** | Node.js + NestJS + TypeScript | **Confirmed** |
-| **API Style** | REST API (JSON) | **Confirmed** |
-| **Request Validation** | Zod | **Confirmed** |
-| **Database** | PostgreSQL | **Confirmed** |
-| **ORM & Migrations** | Prisma + Prisma Migrate | **Confirmed** |
-| **Frontend Framework** | Angular + TypeScript | **Confirmed** |
-| **Testing** | Vitest (for both Backend and Frontend) | **Confirmed** |
+| Layer                  | Technology                                                                        | Status        |
+| ---------------------- | --------------------------------------------------------------------------------- | ------------- |
+| **Repository**         | Monorepo (Backend and Frontend in separate directories inside one Git repository) | **Confirmed** |
+| **Backend Framework**  | Node.js + NestJS + TypeScript                                                     | **Confirmed** |
+| **API Style**          | REST API (JSON)                                                                   | **Confirmed** |
+| **Request Validation** | Zod                                                                               | **Confirmed** |
+| **Database**           | PostgreSQL                                                                        | **Confirmed** |
+| **ORM & Migrations**   | Prisma + Prisma Migrate                                                           | **Confirmed** |
+| **Frontend Framework** | Angular + TypeScript                                                              | **Confirmed** |
+| **Testing**            | Vitest (for both Backend and Frontend)                                            | **Confirmed** |
 
 ---
 
@@ -32,27 +34,27 @@ Existing project-brain documentation (`CLAUDE.md`, `docs/`, `specs/`, `tests/`, 
 ```text
 dental-clinic-brain/
 ├── docs/                    # Existing project documentation (PRODUCT, FEATURES, ADRs, ARCHITECTURE)
-├── specs/                   # Existing feature specifications (001–003, ...)
+├── specs/                   # Existing feature specifications (001–006, ...)
 ├── tests/                   # Existing acceptance test matrices (tests-002.md, ...)
-├── backend/                 # Planned NestJS application (not yet created)
+├── backend/                 # Existing NestJS application
 │   ├── prisma/
-│   │   ├── schema.prisma    # Planned Prisma schema
-│   │   └── migrations/      # Planned Prisma Migrate history
+│   │   ├── schema.prisma    # Existing Prisma schema
+│   │   └── migrations/      # Existing Prisma Migrate history
 │   ├── src/
-│   │   ├── common/          # Planned ZodValidationPipe, ClinicContext, dev-only guard
-│   │   ├── prisma/          # Planned PrismaModule & PrismaService
-│   │   ├── patients/        # Planned PatientsModule (Spec 001)
-│   │   ├── doctors/         # Planned DoctorsModule
-│   │   ├── treatments/      # Planned TreatmentsModule
-│   │   ├── treatment-plans/ # Planned TreatmentPlansModule (Specs 002–003)
+│   │   ├── common/          # Existing ZodValidationPipe, ClinicContext, dev-only guard
+│   │   ├── prisma/          # Existing PrismaModule & PrismaService
+│   │   ├── patients/        # Existing PatientsModule (Spec 001)
+│   │   ├── doctors/         # Planned DoctorsModule (not yet created)
+│   │   ├── treatments/      # Planned TreatmentsModule (not yet created)
+│   │   ├── treatment-plans/ # Planned TreatmentPlansModule (Specs 002–003) (not yet created)
 │   │   ├── app.module.ts
 │   │   └── main.ts
-│   └── test/                # Planned Vitest unit & integration tests
-└── frontend/                # Planned Angular application (not yet created)
+│   └── test/                # Existing Vitest unit & integration tests
+└── frontend/                # Existing Angular application
     └── src/app/
-        ├── core/            # Planned HTTP interceptors, clinic context, theme service
+        ├── core/            # Existing HTTP interceptors, clinic context, theme service
         ├── shared/          # Planned responsive UI components, USD formatting, pagination
-        └── features/        # Planned patients/, doctors/, treatments/, treatment-plans/
+        └── features/        # Existing patients/, Planned doctors/, treatments/, treatment-plans/
 ```
 
 - **Undecided:** Monorepo workspace tooling (e.g., `npm`/`pnpm` workspaces vs. independent `package.json` files inside `backend/` and `frontend/`).
@@ -64,11 +66,13 @@ dental-clinic-brain/
 The backend is a single NestJS application organized into cross-cutting infrastructure and feature modules.
 
 ### Cross-Cutting Infrastructure (**Planned**)
+
 - **`PrismaModule`:** Global database module wrapping `PrismaClient`, connection lifecycle hooks, and transaction helpers.
 - **`ClinicContext` Boundary:** Abstract request-scoped clinic context providing `clinicId` to feature services (see Section 7).
 - **`ZodValidationPipe`:** Request-level NestJS pipe validating incoming `@Body()`, `@Param()`, and `@Query()` payloads against Zod schemas (input schema validation only; see Section 8).
 
 ### Current or Near-Term Feature Modules (**Planned**)
+
 - **`PatientsModule` ([001-patient-management.md](file:///C:/dental-clinic-brain/specs/001-patient-management.md)):**
   - Patient creation, viewing, and updating within the shared clinic account (`R9`, `R10`, `R13`).
   - Full Name normalization: trims leading/trailing spaces and collapses consecutive spaces (`R2`).
@@ -78,10 +82,10 @@ The backend is a single NestJS application organized into cross-cutting infrastr
   - Mistake-only permanent deletion (`R11`).
   - Patient file closure checks ensuring no incomplete treatment sessions or outstanding payment balances remain (`R12`).
   - Immutable `Created At` timestamp (`R14`).
-- **`DoctorsModule` (spec pending):**
+- **`DoctorsModule` (Spec and test cases created; implementation pending):**
   - Manages clinic doctor records (`Name`, `Phone`, `Specialty` free-text, system-generated `Created At`), supporting edits to `Name`, `Phone`, and `Specialty` (deletion and deactivation are out of scope).
   - **Open Ambiguity — Doctor Name Uniqueness:** Current direction states that **two doctors must not have the same name**, whereas an earlier note specified `(Name, Phone)` uniqueness within the clinic. See Section 11 for confirmation needed before writing the Doctors specification.
-- **`TreatmentsModule` (spec pending):**
+- **`TreatmentsModule` (Spec and test cases created; implementation pending):**
   - Manages clinic predefined treatments (`Name` unique within the same clinic, `Description` ≤ 1,000 characters, `Price > 0` with two decimal places); editing `Price` applies only to newly created Treatment Plans and does not affect existing plans (deletion and activation/deactivation are out of scope).
 - **`TreatmentPlansModule` ([002-treatment-plan-management.md](file:///C:/dental-clinic-brain/specs/002-treatment-plan-management.md) & [003-treatment-plan-lifecycle-management.md](file:///C:/dental-clinic-brain/specs/003-treatment-plan-lifecycle-management.md)):**
   - Plan creation with `Full Cost` snapshot, integer `Discount` (`0`–`50%`), and Round Half Up `Final Cost` calculation in USD (`R21`–`R23`).
@@ -90,6 +94,7 @@ The backend is a single NestJS application organized into cross-cutting infrastr
   - Lifecycle management: Cancel `Active` plans with mandatory reason (`1`–`500` chars) and append-only immutable `CancellationHistory`, and Reactivate `Cancelled` plans back to `Active` while blocking direct `Cancelled → Completed` transitions (`R41`–`R49`).
 
 ### Future Feature Modules (**Future Scope**)
+
 - **`SessionsModule`:** Treatment sessions per [ADR-002](file:///C:/dental-clinic-brain/docs/decisions/ADR-002-treatment-plan-structure.md) (spec pending).
 - **`PaymentsModule`:** Session-level payments, remaining balance redistribution, and automatic `Completed` transition per `ADR-002` and `R26` (spec pending).
 - **`AuthenticationModule`:** JWT-based clinic login replacing the temporary dev context provider.
@@ -135,11 +140,13 @@ erDiagram
 ## 7. Multi-Tenancy & Clinic Context
 
 ### Production Target (**Confirmed Principle / Future Scope Implementation**)
+
 - Every clinic-owned record (`Patient`, `Doctor`, `PredefinedTreatment`, `TreatmentPlan`) is scoped by `clinic_id`.
 - In the eventual authenticated system, the backend must derive `clinicId` strictly from the authenticated clinic identity (JWT in future `AuthenticationModule`) and must **never** trust a `clinicId` supplied by the frontend.
 - Cross-clinic queries or references are rejected with exact isolation messages (`M10`, `M11`, `M23`, `M39`, `M40`).
 
 ### Temporary Development & Testing Mechanism (**Planned — Temporary Only**)
+
 - **Purpose:** Enable feature development and **tenant-scoped query testing** before `AuthenticationModule` is implemented.
 - **Security Boundaries:**
   - The proposed `X-Clinic-Id` header is strictly a **temporary development/testing mechanism only**.
@@ -155,6 +162,7 @@ erDiagram
 Requests flow from the **Angular** UI → **NestJS** Controller → `ZodValidationPipe` → Feature Service (with `ClinicContext`) → **Prisma** → **PostgreSQL**, returning JSON data or specification-defined messages (`M1`–`M47`).
 
 Responsibilities are separated across four layers (**Planned**):
+
 1. **Input Validation (`ZodValidationPipe` + Zod schemas):** Validates request input schemas only (required/optional fields, types, string lengths, numeric ranges, and format checks) on `@Body()`, `@Param()`, and `@Query()`.
 2. **Business Rules (Feature Services / Domain Logic):** Enforces domain and state-dependent rules (e.g., Round Half Up `Final Cost`, payment-based locking of `Treatment`/`Discount`, `Cancelled`/`Completed` read-only protections, file closure preconditions, mistake-only deletion rules).
 3. **Database-Dependent Checks (Feature Services + Prisma queries):** Performs existence checks, duplicate detection (`(Full Name, Phone Number)` for Patients, uniqueness for Doctors/Treatments), and session/payment existence checks.
