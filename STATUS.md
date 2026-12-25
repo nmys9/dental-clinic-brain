@@ -1,6 +1,6 @@
 # Project Status
 
-**Last Updated Date:** 2026-12-22
+**Last Updated Date:** 2026-12-25
 
 ## Done
 
@@ -16,6 +16,11 @@
   - Frontend: 6 Vitest tests passed.
   - `prisma migrate` has not been run yet. The tests applied the migration SQL directly.
 - Reviewed and approved the Spec 001 implementation.
+- Implemented Spec 004 (Doctor Management): `backend/` and `frontend/`, plus Prisma schema and migration (`20261225000000_add_doctors`).
+  - Backend: 20 Vitest tests passed on PostgreSQL (`backend/test/doctors.spec.ts`).
+  - Frontend: 16 Vitest tests passed (`frontend/src/app/features/doctors/doctors.spec.ts`).
+  - Test matrix (`tests/tests-004.md`): 17 Pass, 0 Partial, 0 Fail, 0 Not Run (`T1`–`T17`).
+  - `npx prisma migrate status` confirms all 2 migrations are applied and the `dental_clinic` database schema is up to date.
 
 ## In Progress
 
@@ -24,10 +29,9 @@
 
 ## Next
 
-2. Define the requirements and answer decisions D1-D9 in Spec 006, then approve it and write its test cases.
-3. Implement Doctor Management (Spec 004).
-4. Implement Predefined Treatment Management (Spec 005).
-5. Implement Treatment Plans (Specs 002 and 003), then sessions, payments, and file closure (Spec 006).
+1. Define the requirements and answer decisions D1-D9 in Spec 006, then approve it and write its test cases.
+2. Implement Predefined Treatment Management (Spec 005).
+3. Implement Treatment Plans (Specs 002 and 003), then sessions, payments, and file closure (Spec 006).
 
 ## Blocked / Waiting
 

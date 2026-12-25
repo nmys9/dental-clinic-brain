@@ -44,7 +44,7 @@ dental-clinic-brain/
 │   │   ├── common/          # Existing ZodValidationPipe, ClinicContext, dev-only guard
 │   │   ├── prisma/          # Existing PrismaModule & PrismaService
 │   │   ├── patients/        # Existing PatientsModule (Spec 001)
-│   │   ├── doctors/         # Planned DoctorsModule (not yet created)
+│   │   ├── doctors/         # Existing DoctorsModule
 │   │   ├── treatments/      # Planned TreatmentsModule (not yet created)
 │   │   ├── treatment-plans/ # Planned TreatmentPlansModule (Specs 002–003) (not yet created)
 │   │   ├── app.module.ts
@@ -82,7 +82,7 @@ The backend is a single NestJS application organized into cross-cutting infrastr
   - Mistake-only permanent deletion (`R11`).
   - Patient file closure checks ensuring no incomplete treatment sessions or outstanding payment balances remain (`R12`).
   - Immutable `Created At` timestamp (`R14`).
-- **`DoctorsModule` (Spec and test cases created; implementation pending):**
+- **`DoctorsModule` (Spec, test cases, and implementation completed.):**
   - Manages clinic doctor records (`Name`, `Phone`, `Specialty` free-text, system-generated `Created At`), supporting edits to `Name`, `Phone`, and `Specialty` (deletion and deactivation are out of scope).
   - **Open Ambiguity — Doctor Name Uniqueness:** Current direction states that **two doctors must not have the same name**, whereas an earlier note specified `(Name, Phone)` uniqueness within the clinic. See Section 11 for confirmation needed before writing the Doctors specification.
 - **`TreatmentsModule` (Spec and test cases created; implementation pending):**
