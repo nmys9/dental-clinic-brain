@@ -19,6 +19,7 @@ model Clinic {
   name           String
   createdAt      DateTime        @default(now()) @map("created_at")
   patients       Patient[]
+  doctors        Doctor[]
   treatmentPlans TreatmentPlan[]
 
   @@map("clinics")
@@ -43,6 +44,23 @@ model Patient {
   @@unique([clinicId, fullName, phoneNumber])
   @@index([clinicId, createdAt])
   @@map("patients")
+}
+
+model Doctor {
+  id             Int      @id @default(autoincrement())
+  clinicId       Int      @map("clinic_id")
+  clinic         Clinic   @relation(fields: [clinicId], references: [id])
+  name           String
+  normalizedName String   @map("normalized_name")
+  /// ISO 3166-1 alpha-2 code picked in the country dropdown, e.g. "JO".
+  phoneCountry   String   @map("phone_country")
+  /// E.164 format, e.g. "+962791234567".
+  phoneNumber    String   @map("phone_number")
+  specialty      String
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@unique([clinicId, normalizedName])
+  @@map("doctors")
 }
 
 /// Only the links needed by the patient deletion rule (Spec 001 R11).

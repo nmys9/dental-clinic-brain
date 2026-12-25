@@ -4,7 +4,7 @@
 
 This document defines the technical architecture of the **Dental Clinic Management System**, a multi-tenant SaaS platform for small and medium-sized dental clinics (1–4 doctors).
 
-> **Implementation Status:** Application development has started. Patient Management (Spec 001) has been implemented, with 47 backend and 6 frontend Vitest tests reported as passing in the project status. Other modules and components remain planned or in progress unless explicitly marked **Confirmed**, **Implemented**, **Undecided**, or **Future Scope**.
+> **Status Labels:** The labels **Confirmed**, **Implemented**, **Undecided**, **Planned**, and **Future Scope** describe the status of individual architectural decisions, components, and design elements. They do not represent overall project progress, which is tracked in `STATUS.md`.
 
 The architecture described below documents the current technical structure and the planned design for upcoming implementation.
 
@@ -44,7 +44,7 @@ dental-clinic-brain/
 │   │   ├── common/          # Existing ZodValidationPipe, ClinicContext, dev-only guard
 │   │   ├── prisma/          # Existing PrismaModule & PrismaService
 │   │   ├── patients/        # Existing PatientsModule (Spec 001)
-│   │   ├── doctors/         # Planned DoctorsModule (not yet created)
+│   │   ├── doctors/         # Existing DoctorsModule (Spec 004)
 │   │   ├── treatments/      # Planned TreatmentsModule (not yet created)
 │   │   ├── treatment-plans/ # Planned TreatmentPlansModule (Specs 002–003) (not yet created)
 │   │   ├── app.module.ts
@@ -54,7 +54,7 @@ dental-clinic-brain/
     └── src/app/
         ├── core/            # Existing HTTP interceptors, clinic context, theme service
         ├── shared/          # Planned responsive UI components, USD formatting, pagination
-        └── features/        # Existing patients/, Planned doctors/, treatments/, treatment-plans/
+        └── features/        # Existing patients/ and doctors/, Planned treatments/ and treatment-plans/
 ```
 
 - **Undecided:** Monorepo workspace tooling (e.g., `npm`/`pnpm` workspaces vs. independent `package.json` files inside `backend/` and `frontend/`).
@@ -71,9 +71,9 @@ The backend is a single NestJS application organized into cross-cutting infrastr
 - **`ClinicContext` Boundary:** Abstract request-scoped clinic context providing `clinicId` to feature services (see Section 7).
 - **`ZodValidationPipe`:** Request-level NestJS pipe validating incoming `@Body()`, `@Param()`, and `@Query()` payloads against Zod schemas (input schema validation only; see Section 8).
 
-### Current or Near-Term Feature Modules (**Planned**)
+### Current or Near-Term Feature Modules (**Existing/Planned Modules**)
 
-- **`PatientsModule` ([001-patient-management.md](file:///C:/dental-clinic-brain/specs/001-patient-management.md)):**
+- **`PatientsModule` (Implemented) ([001-patient-management.md](file:///C:/dental-clinic-brain/specs/001-patient-management.md)):**
   - Patient creation, viewing, and updating within the shared clinic account (`R9`, `R10`, `R13`).
   - Full Name normalization: trims leading/trailing spaces and collapses consecutive spaces (`R2`).
   - Country-code phone validation according to the selected country's numbering rules (`R3`).
@@ -82,9 +82,8 @@ The backend is a single NestJS application organized into cross-cutting infrastr
   - Mistake-only permanent deletion (`R11`).
   - Patient file closure checks ensuring no incomplete treatment sessions or outstanding payment balances remain (`R12`).
   - Immutable `Created At` timestamp (`R14`).
-- **`DoctorsModule` (Spec and test cases created; implementation pending):**
+- **`DoctorsModule` (Implemented):**
   - Manages clinic doctor records (`Name`, `Phone`, `Specialty` free-text, system-generated `Created At`), supporting edits to `Name`, `Phone`, and `Specialty` (deletion and deactivation are out of scope).
-  - **Open Ambiguity — Doctor Name Uniqueness:** Current direction states that **two doctors must not have the same name**, whereas an earlier note specified `(Name, Phone)` uniqueness within the clinic. See Section 11 for confirmation needed before writing the Doctors specification.
 - **`TreatmentsModule` (Spec and test cases created; implementation pending):**
   - Manages clinic predefined treatments (`Name` unique within the same clinic, `Description` ≤ 1,000 characters, `Price > 0` with two decimal places); editing `Price` applies only to newly created Treatment Plans and does not affect existing plans (deletion and activation/deactivation are out of scope).
 - **`TreatmentPlansModule` ([002-treatment-plan-management.md](file:///C:/dental-clinic-brain/specs/002-treatment-plan-management.md) & [003-treatment-plan-lifecycle-management.md](file:///C:/dental-clinic-brain/specs/003-treatment-plan-lifecycle-management.md)):**
@@ -203,7 +202,6 @@ Spec (specs/) → Tests (tests/) → Implementation Plan → Code (backend/ & fr
   - [PRODUCT.md](file:///C:/dental-clinic-brain/docs/PRODUCT.md): Users table (lines 25–26) still lists `"Clinic Owner / Account Holder"` and `"Doctors (1–4)"` labels, though line 28 clarifies they share one clinic account (`ADR-001`).
   - [FEATURES.md](file:///C:/dental-clinic-brain/docs/FEATURES.md): High-level summaries in Sections 3.2/3.4 (patient deletion) and 4.7 (plan update) lag behind finalized `specs/001`–`003`. Recommend a separate sync pass later.
 - **Open Ambiguities & Undecided Technical Choices:**
-  - **Doctor Uniqueness Rule:** Clarify `"two doctors must not have the same name"` vs. the earlier `(Name, Phone)` composite uniqueness note, plus clinic-scoping and case/whitespace normalization, before writing the Doctors specification.
   - **Monorepo Workspace Tooling:** `npm`/`pnpm` workspaces vs. independent `package.json` files.
   - **Angular UI Library:** Tailwind CSS vs. Angular Material (or plain CSS).
   - **REST Envelope Format:** Exact error and pagination JSON response shape.
