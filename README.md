@@ -148,7 +148,9 @@ There is no login yet. In development the app opens as "Clinic A". To open it as
 **Implementation Status**
 
 - **Patient Management (Spec 001):** Implemented, except for patient file closure.
+- **Treatment Plan Management (Spec 002):** Implemented (except Spec 006-dependent related sessions display and post-payment locking).
 - **Doctor Management (Spec 004):** Implemented.
+- **Predefined Treatment Management (Spec 005):** Implemented.
 - **Other Features:** Not yet implemented.
 
 For the latest progress, see [STATUS.md](STATUS.md).

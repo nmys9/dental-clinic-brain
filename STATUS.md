@@ -19,7 +19,15 @@
   - Backend: 20 Vitest tests passed on PostgreSQL (`backend/test/doctors.spec.ts`).
   - Frontend: 16 Vitest tests passed (`frontend/src/app/features/doctors/doctors.spec.ts`).
   - Test matrix (`tests/tests-004.md`): 17 Pass, 0 Partial, 0 Fail, 0 Not Run (T1–T17).
-- Database migrations: `npx prisma migrate status` confirms all 2 migrations are applied and the `dental_clinic` database schema is up to date.
+- Implemented Spec 005 (Predefined Treatment Management): `backend/` and `frontend/`, plus Prisma schema and migration (`20261225131842_add_predefined_treatments`).
+  - Backend: typecheck passed; 10 Vitest tests passed on PostgreSQL (`backend/test/treatments.spec.ts`).
+  - Frontend: 7 Vitest tests passed (`frontend/src/app/features/treatments/treatments.spec.ts`); `ng build` succeeded.
+  - Test matrix (`tests/tests-005.md`): 21 Pass, 0 Partial, 0 Fail, 0 Not Run (T20/AC71 unblocked and verified with Spec 002).
+- Implemented Spec 002 (Treatment Plan Management): `backend/` and `frontend/`, plus Prisma schema and migration (`20261225193435_add_treatment_plans`).
+  - Backend: typecheck passed; 19 Vitest tests passed on PostgreSQL (`backend/test/treatment-plans.spec.ts`); 96 total backend tests passed across 4 suites.
+  - Frontend: 7 Vitest tests passed (`frontend/src/app/features/treatment-plans/treatment-plans.spec.ts`); 36 total frontend tests passed across 5 suites; `ng build` succeeded.
+  - Test matrix (`tests/tests-002.md`): 34 Pass, 0 Partial, 0 Fail, 3 Not Run (`T20` related Sessions display, `T29` and `T30` payment-lock rules blocked until Spec 006 is implemented).
+- Database migrations: `npx prisma migrate status` confirms all 4 migrations are applied and the `dental_clinic` database schema is up to date.
 
 ## In Progress
 
@@ -29,12 +37,12 @@
 ## Next
 
 1. Define the requirements and answer decisions D1-D9 in Spec 006, then approve it and write its test cases.
-2. Implement Predefined Treatment Management (Spec 005).
-3. Implement Treatment Plans (Specs 002 and 003), then sessions, payments, and file closure (Spec 006).
+2. Implement Treatment Plan Lifecycle Management (Spec 003), then sessions, payments, and file closure (Spec 006).
 
 ## Blocked / Waiting
 
 - Closing patient files (Spec 001 R12, AC16-AC18) waits for the approval of Spec 006.
+- Treatment Plan Details View related Sessions (`tests/tests-002.md` T20) and payment-lock rules (`T29`, `T30`) wait for Spec 006 (`TreatmentSession` and `Payment` models).
 
 ## Open Questions
 

@@ -22,10 +22,10 @@ Small and medium-sized dental clinics with one to four doctors.
 
 | Who | What they need |
 |-----|-----|
-| Clinic Owner / Account Holder | Manage the clinic's information, doctors, patients, appointments, and treatment plans through the shared clinic account. |
-| Doctors (1–4) | Access patient records, create treatment plans, record completed treatments and notes during visits, and track treatment progress. |
+| Clinic Owner / Account Holder | Manage the clinic's information, doctors, predefined treatments, patients, and treatment plans through the shared clinic account. |
+| Doctors (1–4) | Access patient records, create treatment plans, record completed treatments and notes during visits, and track treatment progress through the shared clinic account. |
 
-Account Model:Each clinic has one shared account. The clinic owner and doctors use this account. Doctors are managed as records within the clinic and do not have separate login accounts in the current version.
+Account Model: Each clinic has one shared account. The clinic owner and doctors use this account with equal permissions. Doctors are managed as records within the clinic and do not have separate login accounts in the current version.
 
 ## Glossary (use these words consistently)
 
