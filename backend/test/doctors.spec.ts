@@ -44,8 +44,9 @@ beforeAll(async () => {
 afterAll(() => app?.close());
 
 beforeEach(async () => {
-  await prisma.doctor.deleteMany();
   await prisma.treatmentPlan.deleteMany();
+  await prisma.predefinedTreatment.deleteMany();
+  await prisma.doctor.deleteMany();
   await prisma.patient.deleteMany();
   await prisma.clinic.deleteMany();
   clinicA = (await prisma.clinic.create({ data: { name: 'Clinic A' } })).id;

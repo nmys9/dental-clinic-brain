@@ -46,9 +46,9 @@ beforeAll(async () => {
 afterAll(() => app?.close());
 
 beforeEach(async () => {
+  await prisma.treatmentPlan.deleteMany();
   await prisma.predefinedTreatment.deleteMany();
   await prisma.doctor.deleteMany();
-  await prisma.treatmentPlan.deleteMany();
   await prisma.patient.deleteMany();
   await prisma.clinic.deleteMany();
 

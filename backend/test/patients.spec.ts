@@ -55,6 +55,8 @@ afterAll(() => app?.close());
 
 beforeEach(async () => {
   await prisma.treatmentPlan.deleteMany();
+  await prisma.predefinedTreatment.deleteMany();
+  await prisma.doctor.deleteMany();
   await prisma.patient.deleteMany();
   await prisma.clinic.deleteMany();
   clinicA = (await prisma.clinic.create({ data: { name: 'Clinic A' } })).id;
@@ -288,7 +290,35 @@ describe('Delete patient', () => {
 
   it('T15 (AC15): keeps a record that has a treatment plan', async () => {
     const id = await createdId(sara);
-    await prisma.treatmentPlan.create({ data: { clinicId: clinicA, patientId: id } });
+    const doctor = await prisma.doctor.create({
+      data: {
+        clinicId: clinicA,
+        name: 'Dr. Omar',
+        normalizedName: 'dr. omar',
+        phoneCountry: 'PS',
+        phoneNumber: '+970599123456',
+        specialty: 'General',
+      },
+    });
+    const treatment = await prisma.predefinedTreatment.create({
+      data: {
+        clinicId: clinicA,
+        name: 'Dental Filling',
+        normalizedName: 'dental filling',
+        description: 'Filling',
+        price: '120.00',
+      },
+    });
+    await prisma.treatmentPlan.create({
+      data: {
+        clinicId: clinicA,
+        patientId: id,
+        doctorId: doctor.id,
+        treatmentId: treatment.id,
+        fullCost: '120.00',
+        finalCost: '120.00',
+      },
+    });
     const { body } = await remove(id).expect(409);
     expect(body.code).toBe('PATIENT_HAS_TREATMENT_PLANS');
     expect(await prisma.patient.count()).toBe(1);
