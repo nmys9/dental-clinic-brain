@@ -46,7 +46,7 @@ dental-clinic-brain/
 │   │   ├── patients/        # Existing PatientsModule (Spec 001)
 │   │   ├── doctors/         # Existing DoctorsModule (Spec 004)
 │   │   ├── treatments/      # Existing TreatmentsModule (Spec 005)
-│   │   ├── treatment-plans/ # Planned TreatmentPlansModule (Specs 002–003) (not yet created)
+│   │   ├── treatment-plans/ # Existing TreatmentPlansModule (Spec 002 implemented; Spec 003 planned)
 │   │   ├── app.module.ts
 │   │   └── main.ts
 │   └── test/                # Existing Vitest unit & integration tests
@@ -54,7 +54,7 @@ dental-clinic-brain/
     └── src/app/
         ├── core/            # Existing HTTP interceptors, clinic context, theme service
         ├── shared/          # Planned responsive UI components, USD formatting, pagination
-        └── features/        # Existing patients/, doctors/, and treatments/; Planned treatment-plans/
+        └── features/        # Existing patients/, doctors/, treatments/, and treatment-plans/
 ```
 
 - **Undecided:** Monorepo workspace tooling (e.g., `npm`/`pnpm` workspaces vs. independent `package.json` files inside `backend/` and `frontend/`).
@@ -86,11 +86,11 @@ The backend is a single NestJS application organized into cross-cutting infrastr
   - Manages clinic doctor records (`Name`, `Phone`, `Specialty` free-text, system-generated `Created At`), supporting edits to `Name`, `Phone`, and `Specialty` (deletion and deactivation are out of scope).
 - **`TreatmentsModule` (Implemented):**
   - Manages clinic predefined treatments (`Name` unique within the same clinic, `Description` ≤ 1,000 characters, `Price > 0` with two decimal places); editing `Price` applies only to newly created Treatment Plans and does not affect existing plans (deletion and activation/deactivation are out of scope).
-- **`TreatmentPlansModule` ([002-treatment-plan-management.md](file:///C:/dental-clinic-brain/specs/002-treatment-plan-management.md) & [003-treatment-plan-lifecycle-management.md](file:///C:/dental-clinic-brain/specs/003-treatment-plan-lifecycle-management.md)):**
+- **`TreatmentPlansModule` (Spec 002 Implemented; Spec 003 Planned) ([002-treatment-plan-management.md](file:///C:/dental-clinic-brain/specs/002-treatment-plan-management.md) & [003-treatment-plan-lifecycle-management.md](file:///C:/dental-clinic-brain/specs/003-treatment-plan-lifecycle-management.md)):**
   - Plan creation with `Full Cost` snapshot, integer `Discount` (`0`–`50%`), and Round Half Up `Final Cost` calculation in USD (`R21`–`R23`).
-  - Paginated List View (`10` plans/page, newest first by `Created At`, no search/filter/sort) and Details View (`9` core fields + related Sessions section) (`R32`–`R35`).
-  - Update locking: immutable `Patient`, `Responsible Doctor`, `Created At`; `Description` editable on `Active` plans before and after payments; `Treatment` and `Discount` locked once ≥ 1 payment exists; `Cancelled` and `Completed` plans read-only (`R36`–`R40`).
-  - Lifecycle management: Cancel `Active` plans with mandatory reason (`1`–`500` chars) and append-only immutable `CancellationHistory`, and Reactivate `Cancelled` plans back to `Active` while blocking direct `Cancelled → Completed` transitions (`R41`–`R49`).
+  - Paginated List View (`10` plans/page, newest first by `Created At`, no search/filter/sort) and Details View (`9` core fields; related Sessions section awaits `SessionsModule`) (`R32`–`R35`).
+  - Update locking: immutable `Patient`, `Responsible Doctor`, `Created At`; `Description`, `Treatment`, and `Discount` editable on `Active` plans, with `Cancelled` and `Completed` plans read-only (`R36`–`R40`); locking `Treatment` and `Discount` once ≥ 1 payment exists awaits `PaymentsModule`.
+  - Lifecycle management (Spec 003 — Planned): Cancel `Active` plans with mandatory reason (`1`–`500` chars) and append-only immutable `CancellationHistory`, and Reactivate `Cancelled` plans back to `Active` while blocking direct `Cancelled → Completed` transitions (`R41`–`R49`).
 
 ### Future Feature Modules (**Future Scope**)
 
@@ -131,7 +131,7 @@ erDiagram
     TREATMENT_SESSION ||--o| PAYMENT : "records 0..1 (future)"
 ```
 
-- **Confirmed Core Entities:** `Clinic`, `Patient`, `Doctor`, `PredefinedTreatment`, `TreatmentPlan` (with `FullCost` snapshot, integer `Discount`, `FinalCost`, `Status`, `CreatedAt`), and `CancellationHistory` (append-only `reason` + `createdAt`).
+- **Confirmed Core Entities:** `Clinic`, `Patient`, `Doctor`, `PredefinedTreatment`, `TreatmentPlan` (implemented in `backend/prisma/schema.prisma` with `TreatmentPlanStatus` `Active | Completed | Cancelled`, `fullCost` snapshot, integer `discountPercent`, `finalCost`, `description`, `createdAt`), and `CancellationHistory` (Spec 003 planned: append-only `reason` + `createdAt`).
 - **Future Scope Entities:** `TreatmentSession` and `Payment` (per `ADR-002`; detailed schema and rules deferred to future specifications).
 
 ---
