@@ -145,7 +145,10 @@ Run the tests with `npm test` in each folder. The backend tests erase the `denta
 There is no login yet. In development the app opens as "Clinic A". To open it as "Clinic B", set `devClinicId` to `2` in `frontend/src/environments/environment.development.ts`.
 
 ## Current Project Status
+**Implementation Status**
 
-Patient Management (Spec 001) is implemented except for closing patient files. The other features have not been implemented yet.
+- **Patient Management (Spec 001):** Implemented, except for patient file closure.
+- **Doctor Management (Spec 004):** Implemented.
+- **Other Features:** Not yet implemented.
 
 For the latest progress, see [STATUS.md](STATUS.md).
