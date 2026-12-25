@@ -14,6 +14,7 @@ import { ThemeService } from './core/theme.service';
           <a routerLink="/patients" routerLinkActive="active" ariaCurrentWhenActive="page">Patients</a>
           <a routerLink="/doctors" routerLinkActive="active" ariaCurrentWhenActive="page">Doctors</a>
           <a routerLink="/treatments" routerLinkActive="active" ariaCurrentWhenActive="page">Treatments</a>
+          <a routerLink="/treatment-plans" routerLinkActive="active" ariaCurrentWhenActive="page">Treatment Plans</a>
         </nav>
         <button type="button" class="button quiet" (click)="theme.toggle()">
           {{ theme.theme() === 'dark' ? 'Light mode' : 'Dark mode' }}
