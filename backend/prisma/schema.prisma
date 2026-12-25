@@ -15,12 +15,13 @@ enum Gender {
 }
 
 model Clinic {
-  id             Int             @id @default(autoincrement())
-  name           String
-  createdAt      DateTime        @default(now()) @map("created_at")
-  patients       Patient[]
-  doctors        Doctor[]
-  treatmentPlans TreatmentPlan[]
+  id                   Int                   @id @default(autoincrement())
+  name                 String
+  createdAt            DateTime              @default(now()) @map("created_at")
+  patients             Patient[]
+  doctors              Doctor[]
+  predefinedTreatments PredefinedTreatment[]
+  treatmentPlans       TreatmentPlan[]
 
   @@map("clinics")
 }
@@ -61,6 +62,22 @@ model Doctor {
 
   @@unique([clinicId, normalizedName])
   @@map("doctors")
+}
+
+model PredefinedTreatment {
+  id             Int      @id @default(autoincrement())
+  clinicId       Int      @map("clinic_id")
+  clinic         Clinic   @relation(fields: [clinicId], references: [id])
+  name           String
+  normalizedName String   @map("normalized_name")
+  description    String
+  price          Decimal  @db.Decimal
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@unique([clinicId, normalizedName])
+  @@index([clinicId, normalizedName])
+  @@map("predefined_treatments")
 }
 
 /// Only the links needed by the patient deletion rule (Spec 001 R11).
