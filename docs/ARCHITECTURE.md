@@ -45,7 +45,7 @@ dental-clinic-brain/
 │   │   ├── prisma/          # Existing PrismaModule & PrismaService
 │   │   ├── patients/        # Existing PatientsModule (Spec 001)
 │   │   ├── doctors/         # Existing DoctorsModule (Spec 004)
-│   │   ├── treatments/      # Planned TreatmentsModule (not yet created)
+│   │   ├── treatments/      # Existing TreatmentsModule (Spec 005)
 │   │   ├── treatment-plans/ # Planned TreatmentPlansModule (Specs 002–003) (not yet created)
 │   │   ├── app.module.ts
 │   │   └── main.ts
@@ -54,7 +54,7 @@ dental-clinic-brain/
     └── src/app/
         ├── core/            # Existing HTTP interceptors, clinic context, theme service
         ├── shared/          # Planned responsive UI components, USD formatting, pagination
-        └── features/        # Existing patients/ and doctors/, Planned treatments/ and treatment-plans/
+        └── features/        # Existing patients/, doctors/, and treatments/; Planned treatment-plans/
 ```
 
 - **Undecided:** Monorepo workspace tooling (e.g., `npm`/`pnpm` workspaces vs. independent `package.json` files inside `backend/` and `frontend/`).
@@ -84,7 +84,7 @@ The backend is a single NestJS application organized into cross-cutting infrastr
   - Immutable `Created At` timestamp (`R14`).
 - **`DoctorsModule` (Implemented):**
   - Manages clinic doctor records (`Name`, `Phone`, `Specialty` free-text, system-generated `Created At`), supporting edits to `Name`, `Phone`, and `Specialty` (deletion and deactivation are out of scope).
-- **`TreatmentsModule` (Spec and test cases created; implementation pending):**
+- **`TreatmentsModule` (Implemented):**
   - Manages clinic predefined treatments (`Name` unique within the same clinic, `Description` ≤ 1,000 characters, `Price > 0` with two decimal places); editing `Price` applies only to newly created Treatment Plans and does not affect existing plans (deletion and activation/deactivation are out of scope).
 - **`TreatmentPlansModule` ([002-treatment-plan-management.md](file:///C:/dental-clinic-brain/specs/002-treatment-plan-management.md) & [003-treatment-plan-lifecycle-management.md](file:///C:/dental-clinic-brain/specs/003-treatment-plan-lifecycle-management.md)):**
   - Plan creation with `Full Cost` snapshot, integer `Discount` (`0`–`50%`), and Round Half Up `Final Cost` calculation in USD (`R21`–`R23`).
@@ -200,7 +200,7 @@ Spec (specs/) → Tests (tests/) → Implementation Plan → Code (backend/ & fr
 - **Documentation Status & Known Conflicts:**
   - [001-patient-management.md](file:///C:/dental-clinic-brain/specs/001-patient-management.md): **Confirmed aligned** with shared clinic account permissions, no separate Admin/Owner/Doctor authorization roles, and English-only interface (`R15`, while `R1` preserves Arabic/English letters for patient-name input).
   - [PRODUCT.md](file:///C:/dental-clinic-brain/docs/PRODUCT.md): Users table (lines 25–26) still lists `"Clinic Owner / Account Holder"` and `"Doctors (1–4)"` labels, though line 28 clarifies they share one clinic account (`ADR-001`).
-  - [FEATURES.md](file:///C:/dental-clinic-brain/docs/FEATURES.md): High-level summaries in Sections 3.2/3.4 (patient deletion) and 4.7 (plan update) lag behind finalized `specs/001`–`003`. Recommend a separate sync pass later.
+  - [FEATURES.md](file:///C:/dental-clinic-brain/docs/FEATURES.md): High-level overview of initial MVP features; detailed rules for all features live in `specs/001`–`005`.
 - **Open Ambiguities & Undecided Technical Choices:**
   - **Monorepo Workspace Tooling:** `npm`/`pnpm` workspaces vs. independent `package.json` files.
   - **Angular UI Library:** Tailwind CSS vs. Angular Material (or plain CSS).

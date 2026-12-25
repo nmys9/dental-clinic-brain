@@ -184,11 +184,9 @@ The new price applies to newly created treatment plans.
 
 ### 4.7 Updating Treatment Plans
 
-The following update rules are proposed for the current version:
-
-- Before recording any payment, the doctor can update the selected treatment and discount. Full Cost is read-only and updates automatically only when the selected treatment changes.
+- On `Active` plans before recording any payment, the clinic user can update the selected treatment and discount. Full Cost is read-only and updates automatically only when the selected treatment changes.
 - After a payment has been recorded, the treatment, Full Cost, and discount cannot be changed.
-- The plan description can be updated.
+- On `Active` plans, the plan description can be updated; `Cancelled` and `Completed` plans are read-only.
 - Session visit dates can be updated.
 - New sessions can be added.
 - A session can be deleted if it has not been performed and has no recorded payment.

@@ -19,7 +19,11 @@
   - Backend: 20 Vitest tests passed on PostgreSQL (`backend/test/doctors.spec.ts`).
   - Frontend: 16 Vitest tests passed (`frontend/src/app/features/doctors/doctors.spec.ts`).
   - Test matrix (`tests/tests-004.md`): 17 Pass, 0 Partial, 0 Fail, 0 Not Run (T1–T17).
-- Database migrations: `npx prisma migrate status` confirms all 2 migrations are applied and the `dental_clinic` database schema is up to date.
+- Implemented Spec 005 (Predefined Treatment Management): `backend/` and `frontend/`, plus Prisma schema and migration (`20261225131842_add_predefined_treatments`).
+  - Backend: typecheck passed; 10 Vitest tests passed on PostgreSQL (`backend/test/treatments.spec.ts`).
+  - Frontend: 7 Vitest tests passed (`frontend/src/app/features/treatments/treatments.spec.ts`); `ng build` succeeded.
+  - Test matrix (`tests/tests-005.md`): 20 Pass, 0 Partial, 0 Fail, 1 Not Run (T20/AC71 blocked until Spec 002 Treatment Plans is implemented).
+- Database migrations: `npx prisma migrate status` confirms all 3 migrations are applied and the `dental_clinic` database schema is up to date.
 
 ## In Progress
 
@@ -29,12 +33,12 @@
 ## Next
 
 1. Define the requirements and answer decisions D1-D9 in Spec 006, then approve it and write its test cases.
-2. Implement Predefined Treatment Management (Spec 005).
-3. Implement Treatment Plans (Specs 002 and 003), then sessions, payments, and file closure (Spec 006).
+2. Implement Treatment Plans (Specs 002 and 003), then sessions, payments, and file closure (Spec 006).
 
 ## Blocked / Waiting
 
 - Closing patient files (Spec 001 R12, AC16-AC18) waits for the approval of Spec 006.
+- Verifying existing Treatment Plan `Full Cost` snapshot preservation on predefined treatment price update (Spec 005 AC71 / T20) waits for Spec 002 implementation.
 
 ## Open Questions
 

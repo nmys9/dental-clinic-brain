@@ -149,6 +149,7 @@ There is no login yet. In development the app opens as "Clinic A". To open it as
 
 - **Patient Management (Spec 001):** Implemented, except for patient file closure.
 - **Doctor Management (Spec 004):** Implemented.
+- **Predefined Treatment Management (Spec 005):** Implemented (except `AC71` / `T20` treatment plan snapshot verification, which awaits Spec 002).
 - **Other Features:** Not yet implemented.
 
 For the latest progress, see [STATUS.md](STATUS.md).
